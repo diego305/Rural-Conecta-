@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type NavTarget = 'tablero' | 'diccionario' | 'medidas' | 'relaciones';
+export type NavTarget = 'video' | 'tablero' | 'diccionario' | 'medidas' | 'relaciones';
 
 interface NavbarProps {
   activeNav: NavTarget;
@@ -9,6 +9,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS: { id: NavTarget; label: string }[] = [
+  { id: 'video', label: 'Video' },
   { id: 'tablero', label: 'Tablero' },
   { id: 'diccionario', label: 'Diccionario' },
   { id: 'medidas', label: 'Medidas DAX' },
@@ -27,10 +28,10 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
     <header className="sticky top-0 z-40 bg-[#F8F9FA]/95 backdrop-blur-sm border-b border-slate-200/90">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
         <a
-          href="#tablero"
+          href="#video"
           onClick={(e) => {
             e.preventDefault();
-            handleLinkClick('tablero');
+            handleLinkClick('video');
           }}
           className="font-serif text-lg font-semibold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
         >
@@ -43,10 +44,12 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeNav === link.id;
+            const hrefId =
+              link.id === 'video' || link.id === 'tablero' ? link.id : 'diccionario';
             return (
               <a
                 key={link.id}
-                href={`#${link.id === 'tablero' ? 'tablero' : 'diccionario'}`}
+                href={`#${hrefId}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick(link.id);

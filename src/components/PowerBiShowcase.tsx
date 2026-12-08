@@ -34,9 +34,9 @@ export function PowerBiShowcase({ onJumpToDictionary }: PowerBiShowcaseProps) {
               <span className="tabular-nums">Verificado {MODEL_META.observedDate}</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
               Tablero Rural Conecta
-            </h1>
+            </h2>
             <p className="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
               Informe interactivo de Power BI y documentación técnica completa del modelo semántico.
             </p>

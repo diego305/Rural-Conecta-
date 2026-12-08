@@ -2,16 +2,18 @@ import { useEffect, useState } from 'react';
 import { DataDictionarySection, type DictTab } from './components/DataDictionarySection';
 import { Navbar, type NavTarget } from './components/Navbar';
 import { PowerBiShowcase } from './components/PowerBiShowcase';
+import { VideoIntroSection } from './components/VideoIntroSection';
 import { MODEL_META } from './data/dictionaryData';
 
 export default function App() {
-  const [activeNav, setActiveNav] = useState<NavTarget>('tablero');
+  const [activeNav, setActiveNav] = useState<NavTarget>('video');
   const [dictTab, setDictTab] = useState<DictTab>('resumen');
 
   useEffect(() => {
+    const videoEl = document.getElementById('video');
     const tableroEl = document.getElementById('tablero');
     const dictEl = document.getElementById('diccionario');
-    const elements = [tableroEl, dictEl].filter((el): el is HTMLElement => Boolean(el));
+    const elements = [videoEl, tableroEl, dictEl].filter((el): el is HTMLElement => Boolean(el));
     if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -20,10 +22,14 @@ export default function App() {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         const topId = visible[0]?.target.id;
-        if (topId === 'tablero') {
+        if (topId === 'video') {
+          setActiveNav('video');
+        } else if (topId === 'tablero') {
           setActiveNav('tablero');
         } else if (topId === 'diccionario') {
-          setActiveNav((prev) => (prev === 'tablero' ? 'diccionario' : prev));
+          setActiveNav((prev) =>
+            prev === 'video' || prev === 'tablero' ? 'diccionario' : prev
+          );
         }
       },
       { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
@@ -35,6 +41,11 @@ export default function App() {
 
   const handleNavigate = (target: NavTarget) => {
     setActiveNav(target);
+
+    if (target === 'video') {
+      document.getElementById('video')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
 
     if (target === 'tablero') {
       document.getElementById('tablero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -68,6 +79,7 @@ export default function App() {
       <Navbar activeNav={activeNav} onNavigate={handleNavigate} />
 
       <main className="flex-1">
+        <VideoIntroSection onJumpToDashboard={() => handleNavigate('tablero')} />
         <PowerBiShowcase onJumpToDictionary={() => handleNavigate('diccionario')} />
         <DataDictionarySection activeTab={dictTab} onTabChange={handleTabChange} />
       </main>
@@ -81,9 +93,9 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span>{MODEL_META.region}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono">{MODEL_META.modelName}</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">Verificado {MODEL_META.observedDate}</span>
+            <span>
+              Por Diego J. Andrada para Diplomatura en Innovación y Calidad en la Administración Pública
+            </span>
           </div>
         </div>
       </footer>
