@@ -1,0 +1,8 @@
+{
+  "name": "Remix Rural Conecta — Presentación TFG",
+  "description": "Presentación interactiva del Trabajo Final de Grado sobre el tablero de gestión y auditoría de calidad de datos Rural Conecta (La Rioja), con Power BI en vivo y diccionario de datos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
