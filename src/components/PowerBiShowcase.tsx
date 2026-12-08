@@ -95,12 +95,11 @@ export function PowerBiShowcase({ onJumpToDictionary }: PowerBiShowcaseProps) {
         </div>
 
         {/* Quiet Footer Strip under the Embed */}
-        <div className="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Usá las pestañas inferiores del informe para recorrer el tablero.</span>
+        <div className="mt-3.5 flex justify-end text-xs">
           <button
             type="button"
             onClick={onJumpToDictionary}
-            className="inline-flex items-center gap-1 font-medium text-[#14532D] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1 font-medium text-[#14532D] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
           >
             Explorar diccionario de datos
             <ArrowDown className="w-3.5 h-3.5" />
