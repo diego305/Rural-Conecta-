@@ -226,13 +226,13 @@ export function DataDictionarySection({
         </div>
 
         {/* Clean 4-Column Model Overview Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border-b border-slate-200">
           {summaryStats.map((stat) => (
             <button
               key={stat.label}
               type="button"
               onClick={() => onTabChange(stat.targetTab)}
-              className="py-5 px-4 first:pl-0 last:pr-0 text-left group hover:bg-slate-50/70 transition-colors cursor-pointer"
+              className="min-w-0 bg-white py-5 px-4 text-left group hover:bg-slate-50/70 transition-colors cursor-pointer"
             >
               <div className="text-xs font-medium text-slate-500 group-hover:text-slate-800 transition-colors">
                 {stat.label}
@@ -240,7 +240,7 @@ export function DataDictionarySection({
               <div className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
                 {stat.value}
               </div>
-              <div className="mt-0.5 text-xs text-slate-500">{stat.detail}</div>
+              <div className="mt-0.5 text-xs text-slate-500 break-words">{stat.detail}</div>
             </button>
           ))}
         </div>
@@ -300,7 +300,7 @@ export function DataDictionarySection({
         {activeTab === 'resumen' && (
           <div className="space-y-8">
             <div className="border border-slate-200 rounded-lg overflow-hidden">
-              <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-slate-700">
                   Flujo de transformación y carga
                 </span>
@@ -308,19 +308,19 @@ export function DataDictionarySection({
                   CSV → Power Query → Modelo tabular
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-white">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200">
                 {DATA_FLOW_STEPS.map((item, idx) => (
-                  <div key={item.step} className="p-5">
+                  <div key={item.step} className="min-w-0 bg-white p-5">
                     <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
                       <span className="font-mono font-semibold text-[#14532D]">
                         {item.step}
                       </span>
                       {idx < DATA_FLOW_STEPS.length - 1 && (
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-300 hidden lg:block" />
+                        <ArrowRight className="w-3.5 h-3.5 text-slate-300 hidden lg:block shrink-0" />
                       )}
                     </div>
                     <div className="font-semibold text-sm text-slate-900">{item.title}</div>
-                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed break-words [overflow-wrap:anywhere]">
                       {item.detail}
                     </p>
                   </div>
@@ -329,7 +329,7 @@ export function DataDictionarySection({
             </div>
 
             <div className="border border-slate-200 rounded-lg overflow-hidden">
-              <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-slate-900">
                   1. Inventario de tablas del modelo
                 </span>
@@ -387,7 +387,7 @@ export function DataDictionarySection({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 border border-slate-200 rounded-lg overflow-hidden">
+              <div className="min-w-0 lg:col-span-7 border border-slate-200 rounded-lg overflow-hidden">
                 <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
                   <span className="text-sm font-semibold text-slate-900">
                     Renombres aplicados en Power Query
@@ -405,8 +405,10 @@ export function DataDictionarySection({
                     <tbody className="divide-y divide-slate-100">
                       {POWER_QUERY_RENAMES.map((r) => (
                         <tr key={r.original} className="hover:bg-slate-50/70">
-                          <td className="px-5 py-2.5 font-mono text-slate-500">{r.original}</td>
-                          <td className="px-5 py-2.5 font-mono font-semibold text-slate-900">
+                          <td className="px-5 py-2.5 font-mono text-slate-500 whitespace-nowrap">
+                            {r.original}
+                          </td>
+                          <td className="px-5 py-2.5 font-mono font-semibold text-slate-900 whitespace-nowrap">
                             {r.renamed}
                           </td>
                           <td className="px-5 py-2.5 text-slate-600">{r.note}</td>
@@ -417,10 +419,10 @@ export function DataDictionarySection({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-[#F8F9FA] border border-slate-200 rounded-lg p-5 flex flex-col justify-between">
+              <div className="min-w-0 lg:col-span-5 bg-[#F8F9FA] border border-slate-200 rounded-lg p-5 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-2.5">
-                    <Database className="w-4 h-4 text-[#14532D]" />
+                    <Database className="w-4 h-4 text-[#14532D] shrink-0" />
                     <span>Criterio de documentación</span>
                   </div>
                   <p className="text-sm text-slate-700 leading-relaxed">
@@ -431,7 +433,7 @@ export function DataDictionarySection({
                     <strong className="font-semibold text-slate-800">inferidas</strong> a partir del nombre y contenido de cada columna, dado que no existe un diccionario oficial del sistema de origen.
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-200 text-xs font-mono text-slate-500 break-all">
+                <div className="mt-4 pt-3 border-t border-slate-200 text-xs font-mono text-slate-500 break-words [overflow-wrap:anywhere]">
                   Origen: {MODEL_META.csvSource}
                 </div>
               </div>
@@ -591,7 +593,7 @@ export function DataDictionarySection({
                   {(['estados', 'prioridad', 'zonas', 'categorias'] as const).map((key) => {
                     const group = DOMAIN_BREAKDOWNS[key];
                     return (
-                      <div key={key}>
+                      <div key={key} className="min-w-0">
                         <div className="pb-2 border-b border-slate-200">
                           <div className="text-xs font-semibold text-slate-900">
                             {group.title}
@@ -606,7 +608,7 @@ export function DataDictionarySection({
                               key={item.label}
                               className="flex items-baseline justify-between gap-2"
                             >
-                              <dt className="text-slate-600 truncate" title={item.label}>
+                              <dt className="min-w-0 text-slate-600 truncate" title={item.label}>
                                 {item.label}
                               </dt>
                               <dd className="font-mono text-slate-900 tabular-nums shrink-0">
@@ -917,12 +919,12 @@ export function DataDictionarySection({
                 {MODEL_WARNINGS.map((warn) => (
                   <div
                     key={warn.id}
-                    className="p-5 bg-[#F8F9FA] border border-slate-200 rounded-lg"
+                    className="min-w-0 p-5 bg-[#F8F9FA] border border-slate-200 rounded-lg"
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs mb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
                       <span className="font-semibold text-slate-900">{warn.title}</span>
                       <span
-                        className={`font-semibold ${
+                        className={`font-semibold shrink-0 ${
                           warn.severity === 'Crítica'
                             ? 'text-[#B91C1C]'
                             : warn.severity === 'Privacidad'
@@ -933,7 +935,9 @@ export function DataDictionarySection({
                         {warn.severity}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-600 leading-relaxed">{warn.description}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed break-words [overflow-wrap:anywhere]">
+                      {warn.description}
+                    </p>
                   </div>
                 ))}
               </div>

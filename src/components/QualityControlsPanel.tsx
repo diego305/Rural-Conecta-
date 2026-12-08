@@ -196,25 +196,25 @@ export function QualityControlsPanel({
                           <tr className="bg-[#F8F9FA]">
                             <td colSpan={7} className="px-6 py-4 text-xs sm:text-sm">
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
+                                <div className="min-w-0">
                                   <div className="text-xs font-semibold text-slate-900 mb-1">
                                     Hallazgo observado
                                   </div>
-                                  <p className="text-slate-700 leading-relaxed">
+                                  <p className="text-slate-700 leading-relaxed break-words [overflow-wrap:anywhere]">
                                     {ctrl.hallazgoDetalle}
                                   </p>
                                 </div>
-                                <div>
+                                <div className="min-w-0">
                                   <div className="text-xs font-semibold text-slate-900 mb-1">
                                     Impacto en el modelo
                                   </div>
-                                  <p className="text-slate-700 leading-relaxed">
+                                  <p className="text-slate-700 leading-relaxed break-words [overflow-wrap:anywhere]">
                                     {ctrl.impactoAnalitico}
                                   </p>
                                 </div>
                               </div>
                               {ctrl.ejemplos && (
-                                <div className="mt-3 pt-2.5 border-t border-slate-200 font-mono text-xs text-slate-600">
+                                <div className="mt-3 pt-2.5 border-t border-slate-200 font-mono text-xs text-slate-600 break-words [overflow-wrap:anywhere]">
                                   Referencia: {ctrl.ejemplos}
                                 </div>
                               )}
@@ -233,7 +233,7 @@ export function QualityControlsPanel({
 
       {/* Schema of Both Quality Calculated Tables */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="border border-slate-200 rounded-lg overflow-hidden">
+        <div className="min-w-0 border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
             <div className="text-sm font-semibold text-slate-900">
               4. Esquema: Calidad de Datos (14 filas)
@@ -273,7 +273,7 @@ export function QualityControlsPanel({
           </div>
         </div>
 
-        <div className="border border-slate-200 rounded-lg overflow-hidden">
+        <div className="min-w-0 border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200">
             <div className="text-sm font-semibold text-slate-900">
               5. Esquema: Calidad Gestiones Afectadas (2.056 filas)
