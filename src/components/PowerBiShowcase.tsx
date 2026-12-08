@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ExternalLink, Maximize2, Minimize2, RotateCw } from 'lucide-react';
+import { ArrowDown, Maximize2, Minimize2, RotateCw } from 'lucide-react';
 import { MODEL_META } from '../data/dictionaryData';
 
 interface PowerBiShowcaseProps {
@@ -69,16 +69,6 @@ export function PowerBiShowcase({ onJumpToDictionary }: PowerBiShowcaseProps) {
               <RotateCw className="w-3.5 h-3.5" />
               Recargar
             </button>
-
-            <a
-              href="https://app.powerbi.com/view?r=eyJrIjoiNWUxMGY2YmUtZWY5YS00MjY3LWE3ZDYtMjJjNDFjYjIxZjU3IiwidCI6Ijc0N2ViZmY1LTAwZGUtNDNmMS05NWFiLTMyZjgwNzdkOGVmNyJ9"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Pantalla completa
-            </a>
           </div>
         </div>
 
@@ -106,9 +96,7 @@ export function PowerBiShowcase({ onJumpToDictionary }: PowerBiShowcaseProps) {
 
         {/* Quiet Footer Strip under the Embed */}
         <div className="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            Usá las pestañas inferiores del informe para recorrer el tablero. Si tu navegador bloquea cookies de terceros, abrí «Pantalla completa».
-          </span>
+          <span>Usá las pestañas inferiores del informe para recorrer el tablero.</span>
           <button
             type="button"
             onClick={onJumpToDictionary}

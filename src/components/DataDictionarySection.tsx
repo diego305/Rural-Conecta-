@@ -7,7 +7,6 @@ import {
   Database,
   Eye,
   EyeOff,
-  FileText,
   Link2,
   Lock,
   Search,
@@ -223,18 +222,6 @@ export function DataDictionarySection({
             <p className="mt-1.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
               Especificación verificada de tablas, columnas, dominios observados, renombres de Power Query, los 14 controles de calidad, las 29 medidas DAX y relaciones del modelo.
             </p>
-          </div>
-
-          <div className="shrink-0">
-            <a
-              href={MODEL_META.pdfDictionaryPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              PDF original (12 págs.)
-            </a>
           </div>
         </div>
 

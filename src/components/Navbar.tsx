@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { MODEL_META } from '../data/dictionaryData';
 
 export type NavTarget = 'tablero' | 'diccionario' | 'medidas' | 'relaciones';
 
@@ -65,14 +64,13 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href={MODEL_META.pdfDictionaryPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#166534] transition-colors whitespace-nowrap shrink-0"
+          <button
+            type="button"
+            onClick={() => handleLinkClick('diccionario')}
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#166534] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Descargar PDF
-          </a>
+            Ver diccionario
+          </button>
 
           <button
             type="button"
@@ -102,14 +100,6 @@ export function Navbar({ activeNav, onNavigate }: NavbarProps) {
               {link.label}
             </button>
           ))}
-          <a
-            href={MODEL_META.pdfDictionaryPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 block w-full text-center px-4 py-3 text-sm font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#166534] transition-colors"
-          >
-            Descargar PDF
-          </a>
         </div>
       )}
     </header>

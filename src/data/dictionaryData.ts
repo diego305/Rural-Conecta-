@@ -8,7 +8,6 @@ export interface ModelMeta {
   cutoffDate: string;
   powerBiUrl: string;
   powerBiTitle: string;
-  pdfDictionaryPath: string;
 }
 
 export const MODEL_META: ModelMeta = {
@@ -22,8 +21,6 @@ export const MODEL_META: ModelMeta = {
   powerBiUrl:
     'https://app.powerbi.com/view?r=eyJrIjoiNWUxMGY2YmUtZWY5YS00MjY3LWE3ZDYtMjJjNDFjYjIxZjU3IiwidCI6Ijc0N2ViZmY1LTAwZGUtNDNmMS05NWFiLTMyZjgwNzdkOGVmNyJ9',
   powerBiTitle: 'analista_conectarural_nuevo',
-  pdfDictionaryPath:
-    '/assets/aistudio/Diccionario_de_datos_analista_conectarural_nuevo_0c023761.pdf',
 };
 
 export interface DomainItem {

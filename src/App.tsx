@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { FileText } from 'lucide-react';
 import { DataDictionarySection, type DictTab } from './components/DataDictionarySection';
 import { Navbar, type NavTarget } from './components/Navbar';
 import { PowerBiShowcase } from './components/PowerBiShowcase';
@@ -86,16 +85,6 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">Verificado {MODEL_META.observedDate}</span>
           </div>
-
-          <a
-            href={MODEL_META.pdfDictionaryPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-[#14532D] transition-colors whitespace-nowrap shrink-0"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            Diccionario de datos (PDF)
-          </a>
         </div>
       </footer>
     </div>
